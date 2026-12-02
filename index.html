@@ -2241,7 +2241,7 @@ if(!short)D.c.fillText('_____________ '+V.C_SIGN,M+12,y0+hh-36);if(!short)D.c.fi
 D.title=function(a,b){var L=Array.isArray(a)?a:(b?[a,b]:[a]);D.y-=4;L.forEach(function(t){D.par(t,{al:'c',wt:700,after:0})});D.y+=4};
 D.right=function(t){var L=Array.isArray(t)?t:[t];L.forEach(function(x){D.par(x,{al:'r',sz:FS,after:0})})};
 D.sigLeft=function(name){D.need2(90);D.y+=10;D.c.beginPath();D.c.moveTo(M,D.y);D.c.lineTo(M+340,D.y);D.c.stroke();D.y+=25;D.f(FS,400);D.c.fillText(name,M,D.y);D.y+=25};
-D.body=function(P,V,plain){P.forEach(function(p){var t=U.fill(p,V);if(!plain&&/^\d+\. [А-ЯЁ][^.]{2,60}\.$/.test(t)&&t.length<70){D.y+=25;D.par(t,{al:'c',wt:700,after:25})}else D.par(t)})};
+D.body=function(P,V,plain){P.forEach(function(p){var t=U.fill(p,V);if(!plain&&/^\d+\. [А-ЯЁ][^.]{2,60}\.$/.test(t)&&t.length<70){D.y+=25;D.par(t,{al:'c',wt:700,after:25})}else D.par(t,{after:arguments[3]?25:0})})};
 D.footRow=function(c,y,V,mode){var fio=(U.cu().fio||(curObj&&curObj.name)||'');mode=mode||'';
 c.font='400 '+FS+'px '+FF;c.fillStyle='#000';c.textBaseline='top';c.textAlign='left';c.fillStyle='#000';
 var L1,L2,xR=642,lw=360,txtY=y-40;
@@ -2283,14 +2283,14 @@ var _c4=[12,4,2,2,2,2];T2.a4.forEach(function(t,i){D.par(t,{nj:1});for(var j=0;j
 else if(id==='a5'){D.hot(k);D.right('Приложение №5');D.title(['АКТ','приема передачи Объекта для выполнения работ','по Договору подряда № '+V.NUM+' от '+V.DATE]);D.city('',{cells:1});D.party(V,T2.a5[0]);
 D.body(T2.a5.slice(1),Object.assign({},V,{NUM:U.B(V.NUM),DATE:U.B(V.DATE),ROOMS:Array(34).join('_')}))}
 else if(id==='sogl'){D.hot(k,1);D.title('СОГЛАШЕНИЕ');D.par('к Договору подряда № '+U.B(V.NUM)+' от '+U.B(V.DATE),{al:'c'});D.city(V.DATE,{bold:1});D.party(V,T2.sogl[0]);
-D.body(T2.sogl.slice(1,8),V);D.np2();D.body(T2.sogl.slice(8),V);D.y+=25;D.req(V,1)}
-else if(id==='skid'){D.hot(k,1);D.title('ДОПОЛНИТЕЛЬНОЕ СОГЛАШЕНИЕ О ПРЕДОСТАВЛЕНИИ СКИДКИ №1');D.par('к Договору подряда № '+U.B(V.NUM)+' от '+U.B(V.DATE),{al:'c'});D.city(V.DATE,{bold:1});D.party(V,T2.skid[0]);D.body(T2.skid.slice(1),V)}
+D.body(T2.sogl.slice(1,8),V,0,1);D.np2();D.body(T2.sogl.slice(8),V,0,1);D.y+=25;D.req(V,1)}
+else if(id==='skid'){D.hot(k,1);D.title('ДОПОЛНИТЕЛЬНОЕ СОГЛАШЕНИЕ О ПРЕДОСТАВЛЕНИИ СКИДКИ №1');D.par('к Договору подряда № '+U.B(V.NUM)+' от '+U.B(V.DATE),{al:'c'});D.city(V.DATE,{bold:1});D.party(V,T2.skid[0]);D.body(T2.skid.slice(1),V,0,1)}
 else if(id==='road'){D.title('ДОРОЖНАЯ КАРТА И ПОРЯДОК ОПЛАТЫ ПО ДОГОВОРУ ПОДРЯДА');D.city(V.DATE);D.body(T2.road,V)}
 else if(id==='a6'){D.y=85;D.right(['Приложение №6','к настоящему договору']);D.y=265;D.title(['СОГЛАШЕНИЕ','о сроке выполнения работ','по договору подряда №'+V.NUM+' от '+V.DATE]);D.city('«__» ________________ 20__г',{bold:1});D.party(V,T2.a6[0],{nopcode:1});
 D.body(T2.a6.slice(1),Object.assign({},V,{NUM:U.B(V.NUM),DATE:U.B(V.DATE)}))}
 else if(id==='a7'){D.hot(k,1);D.title(['СОГЛАСИЕ','НА ПЕРЕДАЧУ И ОБРАБОТКУ ПЕРСОНАЛЬНЫХ ДАННЫХ']);D.city(V.DATE,{bold:1});
 D.partyPre='Я, ';D.party(V,T2.a7[0]+' '+T2.a7[1],{nopcode:1});D.partyPre='';
-D.body(T2.a7.slice(2),V);D.y+=24;D.sigLeft((U.cu().fio||(curObj&&curObj.name)||''))}
+D.body(T2.a7.slice(2),V,0,1);D.y+=24;D.sigLeft((U.cu().fio||(curObj&&curObj.name)||''))}
 if(id==='a1'){D.need2(110);D.y+=24;D.f(21,400);D.c.fillText('Сметчик: '+U.smet(),M,D.y);D.c.fillText('Заказчик: '+(U.cu().fio||(curObj&&curObj.name)||'______________________'),W/2+40,D.y);D.y+=46;D.c.fillText('_____________________________',M,D.y);D.c.fillText('_____________________________',W/2+40,D.y);D.y+=40}
 if(id==='a6'){D.need2(80);D.y+=40;D.f(21,400);D.c.fillText('Подрядчик___________________',M,D.y);D.c.fillText('Заказчик____________________',W/2+40,D.y);D.y+=40}});
 if(!D.pages.length)D.np2();D.pages[D.pages.length-1].footY=D.y+75;D.foot2(V);return D.blob()};
