@@ -2488,7 +2488,12 @@ U.orgSheet=function(){U.sheet(function(){var c=U.cu(),F=function(l,k,ph,im){retu
 /* --- документы: ремонт (договор подряда) и дизайн --- */
 U.dkind='rep';
 U.S.docs=function(){var c=U.cu(),V=U.dvals(),L=U.contrs(),k=U.contr(),o=curObj||{};var h=U.nv('Объект')+'<div class="mt" style="margin-bottom:12px">Документы</div>'+U.seg([['rep','Ремонт'],['des','Дизайн']],U.dkind,function(v){U.dkind=v;U.R()});
-if(U.dkind==='des'){var p=blkOf('Планировка');h+=U.sh('Договор на дизайн')+'<div class="empty" style="padding:14px"><b>Шаблон договора на дизайн</b>Пришлите его, и он соберется так же, как договор подряда.</div>';
+if(U.dkind==='des'){var p=blkOf('Планировка');
+U.DCONTR=[{id:'ltd',name:'ООО «ЛТ Дизайн»',rep:'Салтовский И.С.',sign:'Салтовский И.С.',reg:'392000, г. Тамбов, пл. Комсомольская, д. 3',inn:'9705210363',kpp:'680001001',ogrn:'1237700713502'}];
+U.dcontr=function(){var c=nt.cu=nt.cu||{},id=c.dcontr||'ltd';return U.DCONTR.filter(function(x){return x.id===id})[0]||U.DCONTR[0]};
+U.dSheet=function(){U.sheet(function(){return {t:'Исполнитель по дизайну',b:U.grp(U.DCONTR.map(function(x){var on=U.dcontr().id===x.id;return U.row({t:esc(x.name),s:esc(x.reg),ck:on,noch:1,fn:function(){nt.cu.dcontr=x.id;touch();U.closeS();U.R()}})}).join('')),f:'<button class="btn g2"'+U.on(function(){U.closeS()})+'>Закрыть</button>'}})};
+h+=U.sh('Исполнитель')+U.grp(U.row({t:esc(U.dcontr().name),s:esc(U.dcontr().rep),fn:U.dSheet}));
+h+=U.sh('Договор на дизайн')+'<div class="empty" style="padding:14px"><b>Шаблон договора на дизайн</b>Пришлите его, и он соберется так же, как договор подряда.</div>';
 h+=U.sh('Условия для договора на дизайн')+(p?U.grp(qs(p).filter(function(q){return U.DESQ.indexOf(q[0])>=0}).map(function(q){return U.qRow(p,q)}).join('')):'');
 h+=U.grp(U.fld('Общий бюджет',nt.dbud||'','например 3-4 млн',function(v){nt.dbud=v;touch()})+U.fld('Сроки',nt.dterm||'','к лету, 6 месяцев',function(v){nt.dterm=v;touch()}));
 return h}
