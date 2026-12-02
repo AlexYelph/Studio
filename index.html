@@ -2237,7 +2237,7 @@ D.title=function(a,b){var L=Array.isArray(a)?a:(b?[a,b]:[a]);L.forEach(function(
 D.right=function(t){var L=Array.isArray(t)?t:[t];L.forEach(function(x){D.par(x,{al:'r',sz:FS,after:0})})};
 D.sigLeft=function(name){D.need2(90);D.y+=10;D.c.beginPath();D.c.moveTo(M,D.y);D.c.lineTo(M+340,D.y);D.c.stroke();D.y+=25;D.f(FS,400);D.c.fillText(name,M,D.y);D.y+=25};
 D.body=function(P,V,plain){P.forEach(function(p){var t=U.fill(p,V);if(!plain&&/^\d+\. [А-ЯЁ][^.]{2,60}\.$/.test(t)&&t.length<70){D.y+=25;D.par(t,{al:'c',wt:700,after:25})}else D.par(t)})};
-D.footRow=function(c,y,V){var fio=(U.cu().fio||(curObj&&curObj.name)||''),mode={a5:'a5',a6:'a6'}[D.cur]||'';
+D.footRow=function(c,y,V,mode){var fio=(U.cu().fio||(curObj&&curObj.name)||'');mode=mode||'';
 c.font='400 '+FS+'px '+FF;c.fillStyle='#000';c.textBaseline='top';c.textAlign='left';c.fillStyle='#000';
 var L1,L2,xR=642,lw=360,txtY=y-40;
 if(mode==='a6'){c.fillText('Подрядчик___________________',M,y);c.fillText('Заказчик____________________',W/2+40,y);return}
@@ -2247,8 +2247,8 @@ c.fillText(L1,M+22,y);c.fillText(L2,xR,y);
 c.beginPath();c.moveTo(M+22,y+50);c.lineTo(M+22+lw,y+50);c.stroke();
 c.beginPath();c.moveTo(xR,y+50);c.lineTo(xR+lw,y+50);c.stroke()};
 D.footHere=function(V){var y=Math.min(D.y+25,H-150);D.footRow(D.c,y,V);D.y=y+60};
-D.foot2=function(V){var FT={dog:1,a4:1,a5:1,sogl:1,skid:1,road:1};
-D.pages.forEach(function(pg){if(FT[pg.doc])D.footRow(pg.getContext('2d'),pg.footY!=null?pg.footY:H-160,V)})};
+D.foot2=function(V){var FT={dog:1,a4:1,a5:1,sogl:1,skid:1,road:1},M2={a5:'a5',a6:'a6'};
+D.pages.forEach(function(pg){if(FT[pg.doc])D.footRow(pg.getContext('2d'),pg.footY!=null?pg.footY:H-160,V,M2[pg.doc]||'')})};
 return D};
 U.DOCS=[['dog','Договор подряда',1],['a1','Приложение № 1: Смета',1],['a2','Приложение № 2: Прейскурант на виды работ',1],['a3','Приложение № 3: Акт приема-передачи выполненных работ',1],['a4','Приложение № 4: Письмо - отзыв',1],['a5','Приложение № 5: Акт приема-передачи Объекта',1],['sogl','Соглашение об обеспечении оплаты',1],['skid','Доп. соглашение о скидке',0],['road','Дорожная карта и порядок оплаты',1],['a6','Приложение № 6: Соглашение о сроке',1],['a7','Приложение № 7: Согласие на обработку ПД',1]];
 U.dSel=function(id){var c=U.cu();c.pk=c.pk||{};if(c.pk[id]==null){if(id==='skid')return U.discPct()>0;var z=U.DOCS.filter(function(d){return d[0]===id})[0];return !!(z&&z[2])}return !!c.pk[id]};
@@ -2281,7 +2281,7 @@ else if(id==='sogl'){D.hot(k);D.title('СОГЛАШЕНИЕ');D.par('к Дого
 D.body(T2.sogl.slice(1,8),V);D.np2();D.body(T2.sogl.slice(8),V);D.y+=25;D.req(V)}
 else if(id==='skid'){D.hot(k);D.title('ДОПОЛНИТЕЛЬНОЕ СОГЛАШЕНИЕ О ПРЕДОСТАВЛЕНИИ СКИДКИ №1');D.par('к Договору подряда № '+U.B(V.NUM)+' от '+U.B(V.DATE),{al:'c'});D.city(V.DATE);D.party(V,T2.skid[0],{nopcode:1});D.body(T2.skid.slice(1),V)}
 else if(id==='road'){D.title('ДОРОЖНАЯ КАРТА И ПОРЯДОК ОПЛАТЫ ПО ДОГОВОРУ ПОДРЯДА');D.city(V.DATE);D.body(T2.road,V)}
-else if(id==='a6'){D.right(['Приложение №6','к настоящему договору']);D.title(['СОГЛАШЕНИЕ','о сроке выполнения работ','по договору подряда '+V.NUM+' от '+V.DATE]);D.city('«__» ________________ 20__г',{bold:1});D.party(V,T2.a6[0],{nopcode:1});
+else if(id==='a6'){D.right(['Приложение №6','к настоящему договору']);D.title(['СОГЛАШЕНИЕ','о сроке выполнения работ','по договору подряда №'+V.NUM+' от '+V.DATE]);D.city('«__» ________________ 20__г',{bold:1});D.party(V,T2.a6[0],{nopcode:1});
 D.body(T2.a6.slice(1),Object.assign({},V,{NUM:U.B(V.NUM),DATE:U.B(V.DATE)}))}
 else if(id==='a7'){D.hot(k);D.title(['СОГЛАСИЕ','НА ПЕРЕДАЧУ И ОБРАБОТКУ ПЕРСОНАЛЬНЫХ ДАННЫХ']);D.city(V.DATE);
 D.partyPre='Я, ';D.party(V,T2.a7[0]+' '+T2.a7[1],{nopcode:1});D.partyPre='';
