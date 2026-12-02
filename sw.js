@@ -1,6 +1,6 @@
 /* Студия — офлайн-кэш.
    Меняйте VERSION при каждом обновлении приложения: старый кэш будет вычищен. */
-const VERSION = 'studio-24';
+const VERSION = 'studio-23';
 const SHELL = [
   './',
   './index.html',
