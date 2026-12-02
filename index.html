@@ -2217,16 +2217,17 @@ D.need2=function(h){if(!D.pages.length||D.y+h>H-229)D.np2()};
 D.np2=function(){if(D.pages.length&&D.cur)D.pages[D.pages.length-1].footY=D.y+75;D.np(M);D.pages[D.pages.length-1].doc=D.cur;D.f(FS,400)};
 D.lines=function(t,mw,sz,wt){D.f(sz,wt);var out=[],ws=String(t).replace(/\n/g,' ').split(' '),l='';ws.forEach(function(w){var tt=l?l+' '+w:w;if(D.c.measureText(tt).width>mw&&l){out.push(l);l=w}else l=tt});if(l)out.push(l);return out};
 D.par=function(t,o){o=o||{};var sz=o.sz||FS,lh=o.lh||LH,x=M+(o.ind||0),mw=W-M-x,L=D.lines(t,mw,sz,o.wt);if(L.length&&!o.after_flag)D.need2(L.length*lh-2);L.forEach(function(l,i){D.need2(lh);D.f(sz,o.wt);D.c.fillStyle='#000';if(o.al==='c'){D.c.textAlign='center';D.c.fillText(l,W/2,D.y);D.c.textAlign='left'}else if(o.al==='r'){D.c.textAlign='right';D.c.fillText(l,W-M,D.y);D.c.textAlign='left'}else if(i<L.length-1&&!o.nj&&l.indexOf('__')<0){var ws=l.split(' '),tw=0;ws.forEach(function(w){tw+=D.c.measureText(w).width});var gap=ws.length>1?(mw-tw)/(ws.length-1):0,cx=x+(i===0&&o.fi?0:0);ws.forEach(function(w){D.c.fillText(w,cx,D.y);cx+=D.c.measureText(w).width+gap})}else D.c.fillText(l,x,D.y);D.y+=lh});D.y+=o.after!=null?o.after:0};
-D.logo=function(){if(U.LOGO&&U.logoIm&&U.logoIm.complete)D.c.drawImage(U.logoIm,M,95,110,110)};
+D.logo=function(){if(U.LOGO&&U.logoIm&&U.logoIm.complete)D.c.drawImage(U.logoIm,M,90,121,121)};
 D.hot=function(k,bold){if(k.logo!==0&&U.LOGO&&U.logoIm&&U.logoIm.complete){D.c.drawImage(U.logoIm,M,D.y-30,110,110)}if(!k.hot){D.y+=90;return}D.f(FS,bold?700:400);D.c.fillStyle='#000';D.c.textAlign='right';D.c.fillText('Телефон горячей линии по работе',W-M,D.y);D.c.fillText('с клиентами: '+k.hot,W-M,D.y+24);D.c.textAlign='left';D.y=(U.logoIm?M+159:M+100)};
 D.city=function(date,o){o=o||{};D.need2(40);D.f(FS,700);D.c.fillText('г. Москва',M,D.y);
-if(o.cells){D.c.textAlign='left';var c=D.c,x=W-M-260,bw=17,gp=3;
-var bx=function(){c.strokeRect(x,D.y-3,bw,19);x+=bw+gp};
-c.fillText('«',x,D.y);x+=13;bx();bx();c.fillText('»',x,D.y);x+=12;
-for(var _i=0;_i<8;_i++)bx();
-if(!o.empty)c.fillText('2',x+2,D.y);c.strokeRect(x,D.y-3,bw,19);x+=bw+gp;
-if(!o.empty)c.fillText('0',x+2,D.y);c.strokeRect(x,D.y-3,bw,19);x+=bw+gp;
-bx();bx();c.fillText('г',x+3,D.y)}else if(date){D.f(FS,o.bold?700:400);D.c.textAlign='right';D.c.fillText(date,W-M,D.y);D.c.textAlign='left'}D.y+=50};
+if(o.cells){D.c.textAlign='left';var c=D.c,n=14,bw=37,gp=2,tot=n*(bw+gp)+34,x=W-M-tot;
+c.fillText('«',x,D.y+14);x+=16;
+for(var _i=0;_i<n;_i++){c.strokeRect(x,D.y-4,bw,40);
+if(!o.empty&&_i===10)c.fillText('2',x+9,D.y+16);
+if(!o.empty&&_i===11)c.fillText('0',x+9,D.y+16);
+x+=bw+gp;if(_i===1){c.fillText('»',x,D.y+14);x+=14}}
+c.fillText('г',x+4,D.y+14)
+}else if(date){D.f(FS,o.bold?700:400);D.c.textAlign='right';D.c.fillText(date,W-M,D.y);D.c.textAlign='left'}D.y+=50};
 D.party=function(V,tail,o){var c=U.cu(),f=function(v,n){return U.B(v||Array((n||14)+1).join('_'))};V=Object.assign({},V,{FIO:U.B(V.FIO)});var tl=tail?(' '+U.fill(tail,V)):'';if(c.kind==='org'){D.par(f(c.org,30)+', ОГРН '+f(c.ogrn,15)+', ИНН '+f(c.inn,12)+', КПП '+f(c.kpp,9)+', юридический адрес: '+f(c.jaddr,40)+', в лице '+f(c.orep,30)+',')}else D.par((D.partyPre||'')+V.FIO+' серия и номер паспорта '+f(c.pser,12)+', выдан '+f(c.pwho,40)+', дата выдачи '+U.B(c.pdate?U.dfull(c.pdate,1):Array(13).join('_'))+((o&&o.nopcode)?'':', код подразделения '+f(c.pcode,8))+', адрес регистрации '+f(c.preg,40)+','+tl)};
 D.sigs=function(V,k){D.need2(110);D.y+=24;D.f(FS,400);D.c.fillText('Подрядчик: '+V.C_SIGN,M,D.y);D.c.fillText('Заказчик: ______________________',W/2+40,D.y);D.y+=46;D.c.fillText('_____________________________',M,D.y);D.c.fillText('_____________________________',W/2+40,D.y);D.y+=40};
 D.sigRight=function(lines){var c=D.c;D.f(21,400);D.need2(lines.length*26+40);var w=0;lines.forEach(function(t){w=Math.max(w,c.measureText(String(t)).width)});var x=W-M-w;lines.forEach(function(t,i){c.fillText(String(t),x,D.y+i*26)});var yy=D.y+lines.length*26+6;c.beginPath();c.moveTo(x,yy);c.lineTo(W-M,yy);c.stroke();D.y=yy+26};
@@ -2274,20 +2275,20 @@ P.forEach(function(p){if(p[1]!==cur){cur=p[1];gr='';D.need2(70);D.y+=10;D.f(21,7
 var PRTXT=(typeof PRN!=='undefined'&&PRN)?String(PRN):'';if(PRTXT){D.y+=14;D.need2(70);D.par('Условия',{wt:700,after:6});
 var PL=PRTXT.split('\n').filter(function(l){return l.trim()});
 PL.forEach(function(l,i){var last=i>=PL.length-2;D.par(l,{sz:19,nj:last,al:last?'c':'left',wt:last?700:400,after:last?2:1})})}}
-else if(id==='a3'){D.logo();D.y=85;D.right('Приложение №3');D.y=250;D.title(['АКТ','приема-передачи выполненных работ','по договору подряда №'+V.NUM+' от '+V.DATE]);D.city(V.DATE,{bold:1});D.party(V,T2.a3[0]);D.body(T2.a3.slice(1,-2),V,1);
+else if(id==='a3'){D.logo();D.y=85;D.right('Приложение №3');D.y=250;D.title(['АКТ','приема-передачи выполненных работ','по договору подряда №'+V.NUM+' от '+V.DATE]);D.y+=25;D.city(V.DATE,{bold:1});D.party(V,T2.a3[0]);D.body(T2.a3.slice(1,-2),V,1);
 D.par('____________________________________________________________________________________________',{nj:1,after:2});D.y+=10;
 D.pairSigns('Работу сдал, от Подрядчика:','','Работу принял, от Заказчика:','');
 D.need2(80);D.par('Форма акта сторонами согласована:',{wt:400,nj:1,sz:28,after:8});D.footHere(V)}
 else if(id==='a4'){D.logo();D.y=85;D.right(['Приложение №4','к настоящему договору']);D.y=265;D.title('ПИСЬМО – ОТЗЫВ РУКОВОДСТВУ О ВЫПОЛНЕННОЙ РАБОТЕ.');
-D.par('по договору подряда №'+V.NUM+' от '+V.DATE,{al:'c',wt:700});D.city('',{cells:1});
+D.par('по договору подряда №'+V.NUM+' от '+V.DATE,{al:'c',wt:700});D.y+=25;D.city('',{cells:1});
 var _c4=[12,4,2,2,2,2];T2.a4.forEach(function(t,i){D.par(t,{nj:1});for(var j=0;j<(_c4[i]||2);j++)D.par('____________________________________________________________________________________________',{nj:1,after:2})})}
-else if(id==='a5'){D.hot(k);D.right('Приложение №5');D.title(['АКТ','приема передачи Объекта для выполнения работ','по Договору подряда № '+V.NUM+' от '+V.DATE]);D.city('',{cells:1,empty:1});D.party(V,T2.a5[0]);
+else if(id==='a5'){D.hot(k);D.right('Приложение №5');D.title(['АКТ','приема передачи Объекта для выполнения работ','по Договору подряда № '+V.NUM+' от '+V.DATE]);D.y+=25;D.city('',{cells:1,empty:1});D.party(V,T2.a5[0]);
 D.body(T2.a5.slice(1),Object.assign({},V,{NUM:U.B(V.NUM),DATE:U.B(V.DATE),ROOMS:Array(34).join('_')}))}
 else if(id==='sogl'){D.hot(k,1);D.title('СОГЛАШЕНИЕ');D.par('к Договору подряда № '+U.B(V.NUM)+' от '+U.B(V.DATE),{al:'c'});D.city(V.DATE,{bold:1});D.party(V,T2.sogl[0]);
 D.body(T2.sogl.slice(1,8),V,0,1);D.np2();D.body(T2.sogl.slice(8),V,0,1);D.y+=25;D.req(V,1)}
 else if(id==='skid'){D.hot(k,1);D.title('ДОПОЛНИТЕЛЬНОЕ СОГЛАШЕНИЕ О ПРЕДОСТАВЛЕНИИ СКИДКИ №1');D.par('к Договору подряда № '+U.B(V.NUM)+' от '+U.B(V.DATE),{al:'c'});D.city(V.DATE,{bold:1});D.party(V,T2.skid[0]);D.body(T2.skid.slice(1),V,0,1)}
 else if(id==='road'){D.title('ДОРОЖНАЯ КАРТА И ПОРЯДОК ОПЛАТЫ ПО ДОГОВОРУ ПОДРЯДА');D.city(V.DATE,{bold:1});D.body(T2.road,Object.assign({},V,{NUM:U.B(V.NUM),DATE:U.B(V.DATE)}))}
-else if(id==='a6'){D.logo();D.y=85;D.right(['Приложение №6','к настоящему договору']);D.y=265;D.title(['СОГЛАШЕНИЕ','о сроке выполнения работ','по договору подряда №'+V.NUM+' от '+V.DATE]);D.city('«__» ________________ 20__г',{bold:1});D.party(V,T2.a6[0],{nopcode:1});
+else if(id==='a6'){D.logo();D.y=85;D.right(['Приложение №6','к настоящему договору']);D.y=265;D.title(['СОГЛАШЕНИЕ','о сроке выполнения работ','по договору подряда №'+V.NUM+' от '+V.DATE]);D.y+=25;D.city('«__» ________________ 20__г',{bold:1});D.party(V,T2.a6[0],{nopcode:1});
 D.body(T2.a6.slice(1),Object.assign({},V,{NUM:U.B(V.NUM),DATE:U.B(V.DATE)}))}
 else if(id==='a7'){D.hot(k,1);D.title(['СОГЛАСИЕ','НА ПЕРЕДАЧУ И ОБРАБОТКУ ПЕРСОНАЛЬНЫХ ДАННЫХ']);D.city(V.DATE,{bold:1});
 D.partyPre='Я, ';D.party(V,T2.a7[0]+' '+T2.a7[1],{nopcode:1});D.partyPre='';
