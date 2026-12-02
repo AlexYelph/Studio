@@ -168,7 +168,7 @@
       var pages = 0;
       try { pages = Math.round(lsBytes() / 1024); } catch (e) {}
       var rows = [
-        ['Версия', 'Студия · сборка 18'],
+        ['Версия', 'Студия · сборка 19'],
         ['Объектов', objsN],
         ['Файлов в памяти', files < 0 ? 'недоступно' : files],
         ['Занято в хранилище', pages + ' КБ (лимит ~5 МБ)'],
@@ -685,7 +685,7 @@
           h = h.slice(0, ed) + '<div class="ed rz">' + h.slice(ed + 16);
         }
       }
-      return h + '<div class="cp" style="text-align:center;margin:28px 0 8px;opacity:.45">сборка 18</div>';
+      return h + '<div class="cp" style="text-align:center;margin:28px 0 8px;opacity:.45">сборка 19</div>';
     };
     wrapped.__wrapped = true;
     U.S.home = wrapped;
