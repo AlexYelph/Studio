@@ -2496,7 +2496,7 @@ h+=U.sh('Исполнитель')+U.grp(U.row({t:esc(U.dcontr().name),s:esc(U.dc
 h+=U.sh('Договор на дизайн')+U.grp(U.row({t:'Договор на дизайн-проект',s:'оплата: '+U.dpPayName(),v:'PDF',fn:U.dpShare}));
 h+=U.sh('Оплата')+U.seg([['100','100% предоплата'],['a2','2 акта'],['a3','3 акта']],(nt.cu.dpay||'100'),function(v){nt.cu.dpay=v;touch();U.R()});
 h+='<button class="btn" style="margin-top:10px"'+U.on(U.dpShare)+'>'+I('sh',18)+'Собрать PDF · дизайн</button>';
-h+='<div class="cp" style="margin-top:10px">Печатает договор и Приложения №1–4. Выбранный вариант оплаты подставляется в п. 4.2.</div>';
+h+='<div class="cp" style="margin-top:10px">Печатает выбранные документы: договор с Приложениями №1–4, форму акта и акты 1–3. Вариант оплаты подставляется в п. 4.2.</div>';
 var DPK=[['dp','Договор на дизайн'],['akt','Форма акта'],['a1','АКТ 1'],['a2','АКТ 2'],['a3','АКТ 3']];
 nt.cu.dpk=nt.cu.dpk||{};if(!Object.keys(nt.cu.dpk).length)DPK.forEach(function(x){nt.cu.dpk[x[0]]=1});
 h+=U.sh('Пакет документов','<span class="cp">'+DPK.filter(function(x){return nt.cu.dpk[x[0]]}).length+' из '+DPK.length+'</span>')+U.grp(DPK.map(function(x){var on=!!nt.cu.dpk[x[0]];return U.row({t:esc(x[1]),ck:on,on:on,noch:1,fn:function(){nt.cu.dpk[x[0]]=on?0:1;touch();U.R()}})}).join(''));
@@ -2527,13 +2527,18 @@ U.DPPAY={
        {n:'4.3.1',t:'Заказчик оплачивает оставшуюся часть от общей стоимости дизайн-проекта 34% в размере _______________________ рублей в течение 2 (двух) рабочих дней после подписания Акт №2 в «Акт сдачи-приемки работ и документов» (Приложение №3).'}]
 };
 U.dpPayName=function(){var v=U.cu().dpay||'100';return v==='a3'?'3 акта: 33% + 33% + 34%':(v==='a2'?'2 акта: 50% + 50%':'100% предоплата')};
+U.DPACT=[
+ {no:'1',items:['Обмерный план','Планировочное решение','План расстановки мебели и оборудования','План демонтажа перегородок','План монтажа перегородок']},
+ {no:'2',items:['План размещения сантехнического оборудования','План размещения электрических силовых, слаботочных розеток и выводов с мебелью','План размещения электрических силовых, слаботочных розеток и выводов с привязкой','План размещения осветительных приборов с мебелью','План размещения осветительных приборов с привязкой выпусков освещения','План выключателей с указанием выключения групп светильников','План размещения электрического подогрева пола с привязкой регулятора']},
+ {no:'3',items:['План дверей. Спецификация дверей','План напольного покрытия','План-схема отделки стен, с указанием материалов','План потолка','Развертки по помещениям','3D Визуализация']}
+];
 U.dpTblW=[[0.5,0.5],[0.07,0.72,0.21],[0.07,0.73,0.20],[0.06,0.22,0.48,0.12,0.12],[0.5,0.5],[0.08,0.35,0.57],[0.06,0.34,0.28,0.16,0.16],[0.07,0.23,0.35,0.35],[0.07,0.23,0.35,0.35]];
 U.dpTblHead=[0,2,1,1,0,0,3,3,3];
 
 U.dpPdf=function(){
  var V=U.dvals(),c=U.cu(),k=U.dcontr(),D=U.dDoc(),M=D.M2,W=PDFK.W,H=PDFK.H,FS=21.9,LH=25;
  var T=U.DTPL2,P=T.paras,TB=T.tables,pay=U.DPPAY[c.dpay||'100']||U.DPPAY['100'];
- var cnt={s:0,a:0,b:0},TBLW=U.dpTblW,TBLH=U.dpTblHead;
+ var cnt={s:0,a:0,b:0},TBLW=U.dpTblW,TBLH=U.dpTblHead,dpk=(nt.cu&&nt.cu.dpk)||{},any=false;
  D.need2=function(h){if(!D.pages.length||D.y+h>H-150)D.np2()};
  var num=function(l){if(l===0){cnt.s++;cnt.a=0;cnt.b=0;return String(cnt.s)}if(l===1){cnt.a++;cnt.b=0;return cnt.s+'.'+cnt.a}if(l===2){cnt.b++;return cnt.s+'.'+cnt.a+'.'+cnt.b}return ''};
  var body=function(t,o){o=o||{};D.par(t,{after:o.after!=null?o.after:4,after_flag:1,nj:o.nj,al:o.al,wt:o.wt,sz:o.sz})};
@@ -2542,9 +2547,10 @@ U.dpPdf=function(){
   opt=opt||{};var fs=opt.fs||16,lh=Math.round(fs*1.22),pad=5,tw=W-2*M,sum=0;
   widths.forEach(function(x){sum+=x});var cw=widths.map(function(x){return tw*x/sum}),xs=[M];
   for(var q=0;q<cw.length;q++)xs.push(xs[q]+cw[q]);
-  var norm=function(v){return String(v==null?'':v).replace(/\u00a0/g,' ').replace(/\t/g,' ').replace(/\s+/g,' ').trim()};
+  var norm=function(v){return String(v==null?'':v).replace(/\u00a0/g,' ').replace(/\t/g,' ').split('\n').map(function(x){return x.replace(/\s+/g,' ').trim()}).join('\n').trim()};
+  var cellLines=function(t,mw,sz,wt){var o=[];String(t).split('\n').forEach(function(seg){if(!seg.trim()){o.push('');return}D.lines(seg,mw,sz,wt).forEach(function(l){o.push(l)})});return o};
   var groups=function(row){var g=[],j=0;while(j<row.length){var t=norm(row[j]),z=j+1,w=cw[j];while(z<row.length&&t!==''&&norm(row[z])===t){w+=cw[z];z++}g.push({t:t,x:xs[j],w:w});j=z}return g};
-  var prep=function(row,bold){var gs=groups(row),h=0;D.f(fs,bold?700:400);gs.forEach(function(g){g.L=g.t?D.lines(g.t,g.w-2*pad,fs,bold):[];if(!g.L.length)g.L=[''];h=Math.max(h,g.L.length*lh+2*pad)});return {gs:gs,h:h}};
+  var prep=function(row,bold){var gs=groups(row),h=0;D.f(fs,bold?700:400);gs.forEach(function(g){g.L=g.t?cellLines(g.t,g.w-2*pad,fs,bold):[];if(!g.L.length)g.L=[''];h=Math.max(h,g.L.length*lh+2*pad)});return {gs:gs,h:h}};
   var draw=function(o,bold){var y=D.y;D.c.strokeStyle='#000';D.c.lineWidth=1.1;D.f(fs,bold?700:400);o.gs.forEach(function(g){if(!opt.noborder)D.c.strokeRect(g.x,y,g.w,o.h);g.L.forEach(function(l,i){D.c.fillText(l,g.x+pad,y+pad+i*lh)})});D.y=y+o.h};
   var head=null;if(opt.head)head=rows.slice(0,opt.head);
   rows.forEach(function(row,idx){var al=row.filter(function(v){return norm(v)!==''}),same=al.length>0&&al.every(function(v){return norm(v)===al[0]}),bold=idx===0||(opt.head&&idx<opt.head)||same,o=prep(row,bold);
@@ -2566,7 +2572,29 @@ U.dpPdf=function(){
   D.c.fillText('____________________ / ____________________ /',M+cw+pad,y0+hh-30);
   D.y=y0+hh+16;
  };
+ var actPage=function(a){
+  var fio=(c.fio||(curObj&&curObj.name)||'').trim(),items=a.items.length?a.items.map(function(x){return '• '+x}).join('\n'):'';
+  D.np2();D.y=95;
+  D.par('АКТ СДАЧИ-ПРИЕМКИ УСЛУГ И ДОКУМЕНТОВ',{al:'c',wt:700,sz:21.9,after:4});
+  D.par('к Договору № '+(V.NUM||'______________________')+' от '+(c.date?U.dfull(c.date):'__.___.2026г.'),{al:'r',sz:19,after:4});
+  D.par('«__» ______ 2026 г.',{al:'r',sz:19,after:14});
+  body('Общество с ограниченной ответственностью «ЛТ Дизайн», в лице генерального директора Салтовского Ивана Сергеевича, действующего на основании Устава, в дальнейшем именуемое «Исполнитель», с одной стороны, передало, а '+(fio||'________________________________________'),{after:2});
+  body('с другой стороны, принял(а) следующие документы:',{after:10});
+  TBL([['№','Наименование услуги','Состав оказываемых услуг','сумма','Дата, подпись'],[a.no,'Акт № '+a.no,items,'','__.__.2026г.\n____________']],[0.05,0.18,0.52,0.10,0.15],{fs:14,head:1});
+  D.par('Итого: _____ рублей 00 коп.',{al:'r',wt:700,after:2});
+  D.par('(Без налога (НДС)',{al:'r',after:10});
+  body('Всего оказано услуг, на сумму _________ (___________) рублей 00 копеек.',{after:4});
+  body('Вышеперечисленные услуги выполнены полностью и в срок. Заказчик претензий по объему, качеству и срокам оказания услуг не имеет.',{after:4});
+  body('Данный акт составлен в двух экземплярах, по одному экземпляру для каждой из сторон.',{after:16});
+  D.need2(150);D.y+=10;var y0=D.y,cw=(W-2*M)/2,fs=17;
+  D.f(fs,400);D.c.fillText('Генеральный директор',M,y0);D.c.fillText('Заказчик',M+cw,y0);
+  D.c.fillText('ООО «ЛТ Дизайн»',M,y0+24);if(fio)D.c.fillText(fio,M+cw,y0+24);
+  D.c.fillText('Салтовский И.С  /_____________/',M,y0+92);
+  D.c.fillText('_________________ / _____________ /',M+cw,y0+92);
+  D.y=y0+122;
+ };
 
+ if(dpk.dp!==0){any=true;
  D.np2();D.y=95;
  D.par('ДОГОВОР',{al:'c',wt:700,sz:27,after:0});
  D.par('на разработку дизайн-проекта № '+(V.NUM||'___________________'),{al:'c',sz:21,after:0});
@@ -2598,12 +2626,18 @@ U.dpPdf=function(){
   else body(t,{after:i===103||i===104?4:6});
   if(after[i])after[i].forEach(function(x){TBL(TB[x],TBLW[x],{fs:(x>=5?15:(x===3?15:16)),head:TBLH[x],noborder:(x===4)})});
  }
+ }
+ if(dpk.akt!==0){actPage({no:'___',items:[]});any=true}
+ if(dpk.a1!==0){actPage(U.DPACT[0]);any=true}
+ if(dpk.a2!==0){actPage(U.DPACT[1]);any=true}
+ if(dpk.a3!==0){actPage(U.DPACT[2]);any=true}
+ if(!any){D.np2();D.par('Пакет документов пуст',{al:'c',wt:700,sz:24,after:0});D.par('Отметьте документы в разделе «Пакет документов».',{al:'c'})}
 
  D.pages.forEach(function(pg,ix){var cc=pg.getContext();cc.font='400 19px serif';cc.fillStyle='#000';cc.textAlign='left';cc.fillText(String(ix+1),M,80);if(pg.ops.length)pg.ops.unshift(pg.ops.pop())});
  return D.blob();
 };
 U.dpShare=function(){
- var dpk=nt.cu&&nt.cu.dpk;if(dpk&&dpk.dp===0){U.toast('Договор на дизайн выключен в пакете');return}
+ var dpk=(nt.cu&&nt.cu.dpk)||{};if(dpk.dp===0&&dpk.akt===0&&dpk.a1===0&&dpk.a2===0&&dpk.a3===0){U.toast('Пакет документов пуст');return}
  var V=U.dvals();U.toast('Собираю договор на дизайн');
  setTimeout(async function(){try{
   var blob=U.dpPdf(),fn=('Договор на дизайн '+(V.NUM||'')+(curObj&&curObj.addr?', '+curObj.addr:'')+'.pdf').replace(/[\\\/:*?"<>|]/g,' ');
