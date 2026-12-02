@@ -2494,6 +2494,10 @@ U.dcontr=function(){var c=nt.cu=nt.cu||{},id=c.dcontr||'ltd';return U.DCONTR.fil
 U.dSheet=function(){U.sheet(function(){return {t:'Исполнитель по дизайну',b:U.grp(U.DCONTR.map(function(x){var on=U.dcontr().id===x.id;return U.row({t:esc(x.name),s:esc(x.reg),ck:on,noch:1,fn:function(){nt.cu.dcontr=x.id;touch();U.closeS();U.R()}})}).join('')),f:'<button class="btn g2"'+U.on(function(){U.closeS()})+'>Закрыть</button>'}})};
 h+=U.sh('Исполнитель')+U.grp(U.row({t:esc(U.dcontr().name),s:esc(U.dcontr().rep),fn:U.dSheet}));
 h+=U.sh('Договор на дизайн')+'<div class="empty" style="padding:14px"><b>Шаблон договора на дизайн</b>Пришлите его, и он соберется так же, как договор подряда.</div>';
+h+=U.sh('Оплата')+U.seg([['100','100% предоплата'],['a2','2 акта'],['a3','3 акта']],(nt.cu.dpay||'100'),function(v){nt.cu.dpay=v;touch();U.R()});
+var DPK=[['dp','Договор на дизайн'],['akt','Форма акта'],['a1','АКТ 1'],['a2','АКТ 2'],['a3','АКТ 3']];
+nt.cu.dpk=nt.cu.dpk||{};if(!Object.keys(nt.cu.dpk).length)DPK.forEach(function(x){nt.cu.dpk[x[0]]=1});
+h+=U.sh('Пакет документов','<span class="cp">'+DPK.filter(function(x){return nt.cu.dpk[x[0]]}).length+' из '+DPK.length+'</span>')+U.grp(DPK.map(function(x){var on=!!nt.cu.dpk[x[0]];return U.row({t:esc(x[1]),ck:on,on:on,noch:1,fn:function(){nt.cu.dpk[x[0]]=on?0:1;touch();U.R()}})}).join(''));
 h+=U.sh('Условия для договора на дизайн')+(p?U.grp(qs(p).filter(function(q){return U.DESQ.indexOf(q[0])>=0}).map(function(q){return U.qRow(p,q)}).join('')):'');
 h+=U.grp(U.fld('Общий бюджет',nt.dbud||'','например 3-4 млн',function(v){nt.dbud=v;touch()})+U.fld('Сроки',nt.dterm||'','к лету, 6 месяцев',function(v){nt.dterm=v;touch()}));
 return h}
